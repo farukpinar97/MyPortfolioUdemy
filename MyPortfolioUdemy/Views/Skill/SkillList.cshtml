@@ -1,0 +1,72 @@
+﻿@model List<Skill>
+@{
+    ViewData["Title"] = "SkillList";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="content">
+	<div class="container-fluid">
+		<h4 class="page-title">Yetenekler</h4>
+
+		<div class="card">
+			<div class="card-header">
+				<div class="card-title">Yetenek Listesi</div>
+			</div>
+			<div class="card-body">
+
+				<table class="table mt-3">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Yetenek</th>
+							<th>Seviye</th>
+							<th>Sil</th>
+							<th>Güncelle</th>
+						</tr>
+					</thead>
+					<tbody>
+						@foreach (var item in Model)
+						{
+							string colorClass = "bg-danger";
+
+							if (item.Value >= 80)
+							{
+								colorClass = "bg-success";
+							}
+							else if (item.Value >= 50)
+							{
+								colorClass = "bg-warning";
+							}
+
+							<tr>
+								<td>@item.SkillID</td>
+								<td>@item.Title</td>
+								<td style="width:40%">
+									<div class="progress">
+										<div class="progress-bar @colorClass"
+											 role="progressbar"
+											 style="width:@item.Value%"
+											 aria-valuenow="@item.Value"
+											 aria-valuemin="0"
+											 aria-valuemax="100">
+											@item.Value%
+										</div>
+									</div>
+								</td>
+								<td>
+									<a href="/Skill/DeleteSkill/@item.SkillID" class="btn btn-danger btn-sm">Sil</a>
+								</td>
+								<td>
+									<a href="/Skill/UpdateSkill/@item.SkillID" class="btn btn-success btn-sm">Güncelle</a>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+
+				<a href="/Skill/CreateSkill" class="btn btn-primary">Yeni Yetenek Ekle</a>
+
+			</div>
+		</div>
+	</div>
+</div>

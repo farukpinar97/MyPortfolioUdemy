@@ -1,0 +1,519 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="content">
+    <div class="container-fluid">
+        <h4 class="page-title">🏠 Dashboard</h4>
+
+        <!-- Üst İstatistik Kartları -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card card-stats card-primary">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5">
+                                <div class="icon-big text-center">
+                                    <i class="la la-briefcase"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Toplam Proje</p>
+                                    <h4 class="card-title">@ViewBag.totalProjects</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats card-success">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5">
+                                <div class="icon-big text-center">
+                                    <i class="la la-envelope"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Toplam Mesaj</p>
+                                    <h4 class="card-title">@ViewBag.totalMessages</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats card-danger">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5">
+                                <div class="icon-big text-center">
+                                    <i class="la la-bell"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Okunmamış Mesaj</p>
+                                    <h4 class="card-title">@ViewBag.unreadMessages</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats card-warning">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5">
+                                <div class="icon-big text-center">
+                                    <i class="la la-star"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Toplam Yetenek</p>
+                                    <h4 class="card-title">@ViewBag.totalSkills</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <!-- Hakkımda ve Hızlı İşlemler -->
+        <div class="row">
+            <!-- Hakkımda Kartı -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-user"></i> Hakkımda Bilgisi
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.aboutInfo != null)
+                        {
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p><strong>Başlık:</strong> @ViewBag.aboutInfo.Title</p>
+                                    <p><strong>Alt Açıklama:</strong> @ViewBag.aboutInfo.SubDescription</p>
+                                    <p><strong>Detaylar:</strong></p>
+                                    <p>
+                                        @(ViewBag.aboutInfo.Details != null && ViewBag.aboutInfo.Details.Length > 200
+                                                                            ? ViewBag.aboutInfo.Details.Substring(0, 200) + "..."
+                                                                            : ViewBag.aboutInfo.Details)
+                                </p>
+                                <hr />
+                                <div class="text-center">
+                                    <a href="/About/Index" class="btn btn-primary btn-sm">
+                                        <i class="la la-edit"></i> Düzenle
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                                                }
+                        else
+                        {
+                            <p class="text-center text-muted">Hakkımda bilgisi bulunamadı.</p>
+                            <div class="text-center">
+                                <a href="/About/CreateAbout" class="btn btn-success btn-sm">
+                                    <i class="la la-plus"></i> Ekle
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hızlı İşlemler Kartı -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-bolt"></i> Hızlı İşlemler
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <a href="/Portfolio/CreatePortfolio" class="btn btn-primary btn-block btn-lg">
+                                    <i class="la la-plus-circle"></i><br />
+                                    <span>Yeni Proje Ekle</span>
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/Message/Inbox" class="btn btn-success btn-block btn-lg">
+                                    <i class="la la-envelope"></i><br />
+                                    <span>Mesajları Gör</span>
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/Skill/CreateSkill" class="btn btn-warning btn-block btn-lg">
+                                    <i class="la la-star"></i><br />
+                                    <span>Yeni Yetenek</span>
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/Experience/CreateExperience" class="btn btn-info btn-block btn-lg">
+                                    <i class="la la-graduation-cap"></i><br />
+                                    <span>Deneyim Ekle</span>
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/Testimonial/CreateTestimonial" class="btn btn-danger btn-block btn-lg">
+                                    <i class="la la-comments"></i><br />
+                                    <span>Referans Ekle</span>
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="/Statistic/Index" class="btn btn-secondary btn-block btn-lg">
+                                    <i class="la la-bar-chart"></i><br />
+                                    <span>İstatistikler</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <!-- Son Eklenen Projeler ve Mesajlar -->
+        <div class="row">
+            <!-- Son Eklenen Projeler -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-folder-open"></i> Son Eklenen Projeler
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.recentProjects != null && ViewBag.recentProjects.Count > 0)
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Proje Adı</th>
+                                            <th>İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in ViewBag.recentProjects)
+                                        {
+                                            <tr>
+                                                <td>@item.PortfolioID</td>
+                                                <td>@item.Title</td>
+                                                <td>
+                                                    <a href="/Portfolio/UpdatePortfolio/@item.PortfolioID" class="btn btn-primary btn-sm">
+                                                        <i class="la la-edit"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="/Portfolio/PortfolioList" class="btn btn-primary btn-sm">
+                                    Tümünü Gör <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">Henüz proje eklenmemiş.</p>
+                            <div class="text-center">
+                                <a href="/Portfolio/CreatePortfolio" class="btn btn-success btn-sm">
+                                    <i class="la la-plus"></i> İlk Projeyi Ekle
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Son Gelen Mesajlar -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-comments"></i> Son Gelen Mesajlar
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.recentMessages != null && ViewBag.recentMessages.Count > 0)
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Gönderen</th>
+                                            <th>Konu</th>
+                                            <th>Durum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in ViewBag.recentMessages)
+                                        {
+                                            <tr class="@(item.IsRead ? "" : "table-warning")">
+                                                <td>@item.NameSurname</td>
+                                                <td>@(item.Subject != null && item.Subject.Length > 20 ? item.Subject.Substring(0, 20) + "..." : item.Subject)</td>
+                                                <td>
+                                                    @if (item.IsRead)
+                                                    {
+                                                        <span class="badge badge-success">Okundu</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge badge-danger">Okunmadı</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="/Message/Inbox" class="btn btn-success btn-sm">
+                                    Tümünü Gör <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">Henüz mesaj bulunmuyor.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <!-- Yapılacaklar ve Referanslar -->
+        <div class="row">
+            <!-- Yapılacaklar Listesi -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-tasks"></i> Yapılacaklar Listesi
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.todoList != null && ViewBag.todoList.Count > 0)
+                        {
+                            <ul class="list-group">
+                                @foreach (var item in ViewBag.todoList)
+                                {
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>
+                                            @if (item.Status == true)
+                                            {
+                                                <i class="la la-check-circle text-success"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="la la-circle-o text-warning"></i>
+                                            }
+                                            @item.Title
+                                        </span>
+                                        <span class="badge @(item.Status == true ? "badge-success" : "badge-warning")">
+                                            @(item.Status == true ? "Tamamlandı" : "Bekliyor")
+                                        </span>
+                                    </li>
+                                }
+                            </ul>
+                            <div class="text-center mt-3">
+                                <a href="/ToDoList/Index" class="btn btn-info btn-sm">
+                                    Tümünü Gör <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">Yapılacak görev bulunmuyor.</p>
+                            <div class="text-center">
+                                <a href="/ToDoList/CreateToDoList" class="btn btn-success btn-sm">
+                                    <i class="la la-plus"></i> Görev Ekle
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Son Referanslar -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-quote-left"></i> Son Referanslar
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.testimonials != null && ViewBag.testimonials.Count > 0)
+                        {
+                            @foreach (var item in ViewBag.testimonials)
+                            {
+                                <div class="mb-3 p-3" style="background-color: #f8f9fa; border-radius: 8px;">
+                                    <p class="mb-2">
+                                        <i class="la la-quote-left text-primary"></i>
+                                        @(item.Description != null && item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)
+                                    </p>
+                                    <p class="mb-0 text-right">
+                                        <strong>- @item.NameSurname</strong>
+                                        <br />
+                                        <small class="text-muted">@item.Title</small>
+                                    </p>
+                                </div>
+                            }
+                            <div class="text-center mt-3">
+                                <a href="/Testimonial/TestimonialList" class="btn btn-danger btn-sm">
+                                    Tümünü Gör <i class="la la-arrow-right"></i>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">Henüz referans bulunmuyor.</p>
+                            <div class="text-center">
+                                <a href="/Testimonial/CreateTestimonial" class="btn btn-success btn-sm">
+                                    <i class="la la-plus"></i> Referans Ekle
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <!-- Özet İstatistikler -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="la la-pie-chart"></i> Genel Özet
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="la la-graduation-cap" style="font-size: 48px; color: #6861ce;"></i>
+                                    <h3 class="mt-2">@ViewBag.experienceCount</h3>
+                                    <p class="text-muted">Deneyim</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="la la-briefcase" style="font-size: 48px; color: #48abf7;"></i>
+                                    <h3 class="mt-2">@ViewBag.totalProjects</h3>
+                                    <p class="text-muted">Proje</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="la la-comments" style="font-size: 48px; color: #31ce36;"></i>
+                                    <h3 class="mt-2">@ViewBag.testimonialCount</h3>
+                                    <p class="text-muted">Referans</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="la la-star" style="font-size: 48px; color: #ffad46;"></i>
+                                    <h3 class="mt-2">@ViewBag.totalSkills</h3>
+                                    <p class="text-muted">Yetenek</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .btn-block {
+        padding: 15px;
+        text-align: center;
+    }
+
+        .btn-block i {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .btn-block span {
+            font-size: 12px;
+            display: block;
+        }
+
+    /* Kartların yüksekliklerini eşitle */
+    .content .row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .content .row > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+
+    .content .card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .content .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Tablo ve liste alanlarını genişlet */
+    .table-responsive {
+        flex: 1;
+    }
+
+    .list-group {
+        flex: 1;
+    }
+
+    /* Alt butonları en alta yasla */
+    .card-body .text-center:last-child {
+        margin-top: auto;
+        padding-top: 15px;
+    }
+
+    /* Boş içerik durumunda kartları ortala */
+    .card-body > p.text-center {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Hakkımda kartı için özel düzenleme */
+    .card-body > div > .col-md-12 {
+        display: flex;

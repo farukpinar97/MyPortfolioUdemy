@@ -1,0 +1,71 @@
+﻿@model Testimonial
+
+@{
+    ViewData["Title"] = "UpdateTestimonial";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+
+<div class="content">
+	<div class="container-fluid">
+		<h4 class="page-title">Referanslar</h4>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-header">
+						<div class="card-title">Referans Güncelleme Sayfası</div>
+					</div>
+					<div class="card-body">
+						<form method="post">
+							<input type="hidden" asp-for="TestimonialID" />
+							<label>Ad Soyad</label>
+							<input type="text" asp-for="NameSurname" class="form-control" />
+							<br />
+							<label>Ünvan</label>
+							<input type="text" asp-for="Title" class="form-control" />
+							<br />
+							<label>Görsel</label>
+							<input type="text" asp-for="ImageUrl" class="form-control" id="imageInput" />
+							<br />
+
+							<div>
+								<label>Görsel Önizleme</label><br />
+								<img id="imagePreview" src="" alt="Görsel bulunamadı"
+									 style="width:120px; height:120px; object-fit:cover; border-radius:10px; display:none;" />
+							</div>
+							<br />
+							<label>Açıklama</label>
+							<textarea rows="4" class="form-control" asp-for="Description"></textarea>
+							<br />
+							<button class="btn btn-primary">Referansı Güncelle</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const imageInput = document.getElementById("imageInput");
+	const imagePreview = document.getElementById("imagePreview");
+
+	function updatePreview() {
+		const imageUrl = imageInput.value;
+		if (imageUrl) {
+			imagePreview.src = imageUrl;
+			imagePreview.style.display = "block";
+		} else {
+			imagePreview.style.display = "none";
+		}
+	}
+
+	// Sayfa ilk açıldığında çalışır
+	document.addEventListener("DOMContentLoaded", function () {
+		updatePreview();
+	});
+
+	// Input değiştikçe çalışır
+	imageInput.addEventListener("input", updatePreview);
+</script>
+

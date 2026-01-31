@@ -1,0 +1,97 @@
+﻿@model List<Portfolio>
+
+@{
+    ViewData["Title"] = "PortfolioList";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="content">
+    <div class="container-fluid">
+        <h4 class="page-title">Projelerim</h4>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Proje Listesi</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-sub">
+                            Projeler ile ilgili işlemleri aşağıdaki panelden yapabilirsiniz.
+                        </div>
+
+                        <div class="row">
+                            @foreach (var item in Model)
+                            {
+                                <div class="col-md-4">
+                                    <div class="card shadow mb-4">
+                                        <img src="@item.ImageUrl" class="card-img-top" style="height:200px; object-fit:cover;" />
+
+                                        <div class="card-body">
+                                            <h5>@item.Title</h5>
+                                            <p class="text-muted">@item.SubTitle</p>
+                                            <p>@item.Description</p>
+
+                                            <a href="@item.Url" target="_blank" class="btn btn-sm btn-info">Projeye Git</a>
+                                            <a href="/Portfolio/UpdatePortfolio/@item.PortfolioID" class="btn btn-sm btn-success">Düzenle</a>
+                                            <a href="/Portfolio/DeletePortfolio/@item.PortfolioID" class="btn btn-sm btn-danger">Sil</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Pagination -->
+                        <nav class="mt-4">
+                            <ul class="pagination justify-content-center">
+
+                                <!-- Önceki Butonu -->
+                                @if (ViewBag.CurrentPage > 1)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="/Portfolio/PortfolioList?page=@(ViewBag.CurrentPage - 1)">
+                                            Önceki
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Önceki</span>
+                                    </li>
+                                }
+
+                                <!-- Sayfa Numaraları -->
+                                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                {
+                                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                        <a class="page-link" href="/Portfolio/PortfolioList?page=@i">@i</a>
+                                    </li>
+                                }
+
+                                <!-- Sonraki Butonu -->
+                                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="/Portfolio/PortfolioList?page=@(ViewBag.CurrentPage + 1)">
+                                            Sonraki
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Sonraki</span>
+                                    </li>
+                                }
+
+                            </ul>
+                        </nav>
+
+                        <a href="/Portfolio/CreatePortfolio" class="btn btn-primary mt-3">Yeni Proje Ekle</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

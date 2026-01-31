@@ -1,0 +1,62 @@
+﻿@model Testimonial
+
+@{
+    ViewData["Title"] = "CreateTestimonial";
+    Layout = "~/Views/Layout/Index.cshtml";
+}
+
+<div class="content">
+	<div class="container-fluid">
+		<h4 class="page-title">Referanslar</h4>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-header">
+						<div class="card-title">Referans Ekleme Sayfası</div>
+					</div>
+					<div class="card-body">
+						<form method="post">
+							<label>Ad Soyad</label>
+							<input type="text" asp-for="NameSurname" class="form-control" />
+							<br />
+							<label>Ünvan</label>
+							<input type="text" asp-for="Title" class="form-control" />
+							<br />
+							<label>Görsel</label>
+							<input type="text" asp-for="ImageUrl" class="form-control" id="imageInput" />
+							<br />
+
+							<div>
+								<label>Görsel Önizleme</label><br />
+								<img id="imagePreview" src="" alt="Görsel bulunamadı"
+									 style="width:120px; height:120px; object-fit:cover; border-radius:10px; display:none;" />
+							</div>
+							<br />
+							<label>Açıklama</label>
+							<textarea rows="4" class="form-control" asp-for="Description"></textarea>
+							<br />
+							<button class="btn btn-primary">Referansı Ekle</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const imageInput = document.getElementById("imageInput");
+	const imagePreview = document.getElementById("imagePreview");
+
+	imageInput.addEventListener("input", function () {
+		const imageUrl = this.value;
+		if (imageUrl) {
+			imagePreview.src = imageUrl;
+			imagePreview.style.display = "block";
+		} else {
+			imagePreview.style.display = "none";
+		}
+	});
+</script>
+
+
